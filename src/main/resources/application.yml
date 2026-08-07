@@ -1,0 +1,42 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: currency-converter-api
+  mvc:
+    problemdetails:
+      enabled: false
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+# External exchange rates provider (Frankfurter).
+# The old host https://api.frankfurter.app now answers with a permanent redirect to the URL below;
+# it still works too, because the WebClient is configured to follow redirects.
+external:
+  frankfurter:
+    base-url: https://api.frankfurter.dev/v1
+    connect-timeout: 3s
+    read-timeout: 5s
+
+# In-memory (Caffeine) cache: currency list + exchange rates are kept for one hour
+app:
+  cache:
+    ttl: 1h
+    maximum-size: 1000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+
+logging:
+  level:
+    com.example.currencyconverter: INFO
